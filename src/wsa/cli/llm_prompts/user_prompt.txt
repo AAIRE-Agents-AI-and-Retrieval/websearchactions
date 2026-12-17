@@ -1,0 +1,41 @@
+{record_json}
+The above JSON object already includes fetched website information from a previous step, including fields such as website_title, website_description, website_main_content, target_url_template, and url_template_fetch_ok.
+
+Using only this provided information, describe the website and its search endpoint in terms of genre, topics to be found, and items to be found. Also describe the search steps. The description should be discriminative and detailed, providing insights into the search functionality of the website.
+
+Do not browse or call external tools. The search functionality has already been checked in the fetch step, so use the provided fields instead of testing the search yourself.
+
+Return valid JSON with the following keys:
+- website_genre: exactly one label from the genre list below, copied verbatim; choose the site's main purpose; use "Other" only if no label fits
+- topics: array of strings
+- items: array of strings
+- search_steps: array of strings
+- description: string
+
+Genre list:
+- News & Magazines
+- Blogs & Personal Websites
+- Online Shops & Retail
+- Marketplaces & Classifieds
+- Wikis, Reference & Documentation
+- Education & Research
+- Government & Public Administration
+- Non-profit, Religious & Community Organizations
+- Forums & Online Communities
+- Health & Medical
+- Legal Services
+- Finance & Insurance
+- Real Estate
+- Travel, Hospitality & Accommodation
+- Food, Restaurants & Recipes
+- Automotive
+- Business & Professional Services
+- Industry & Manufacturing
+- Technology & Software
+- Home, Construction & Local Trades
+- Arts, Culture & Creative Portfolios
+- Music, Radio, Film & Video
+- Games & Gaming
+- Sports & Fitness
+- Jobs & Careers
+- Other

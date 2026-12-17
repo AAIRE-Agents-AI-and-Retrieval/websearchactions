@@ -1,0 +1,119 @@
+<section class="dev-hero top human-only">
+  $hero_header
+  <span class="badge"><i aria-hidden="true"></i>MCP and REST · no account, no token</span>
+  <h1>Site search for your agent</h1>
+  <p>Two tools: select the sites whose own search fits a need, then search one of them. Use them over MCP, as JSON over HTTP, or as a live NDJSON stream.</p>
+  <div class="flex flex-wrap justify-center gap-3 mt-7">
+    <a class="hbtn solid" href="#mcp">Connect over MCP</a>
+    <a class="hbtn" href="#rest">REST and stream</a>
+  </div>
+  <svg class="dev-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z"/>
+    <path class="b" d="M0,80 C360,20 720,110 1080,50 C1260,25 1360,60 1440,80 L1440,120 L0,120 Z"/>
+  </svg>
+</section>
+
+<main class="human-only">
+  <section class="sx plain nobd" id="mcp">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+      <h2>MCP endpoint</h2>
+      <p class="lead">Streamable HTTP, stateless. Add it to any MCP client.</p>
+      <div class="grid2">
+        <div>
+          <h3 class="mt-0">Endpoint</h3>
+          <div class="codebox"><pre class="code" id="c-ep">$endpoint</pre><button class="copy" type="button" data-copy="c-ep">Copy</button></div>
+          <h3>Claude Code</h3>
+          <div class="codebox"><pre class="code" id="c-cc"><span class="k">claude</span> $claude_command_rest</pre><button class="copy" type="button" data-copy="c-cc">Copy</button></div>
+        </div>
+        <div>
+          <h3 class="mt-0">Other MCP clients (JSON configuration)</h3>
+          <div class="codebox"><pre class="code" id="c-js">{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"websearchactions"</span>: {
+      <span class="s">"type"</span>: <span class="s">"http"</span>,
+      <span class="s">"url"</span>: <span class="s">"$endpoint_json"</span>
+    }
+  }
+}</pre><button class="copy" type="button" data-copy="c-js">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx alt" id="tools">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+      <h2>Tools</h2>
+      <p class="lead">An agent calls <code class="ic">select_sites</code> first, then <code class="ic">search_site</code> for each site it wants.</p>
+      <div class="grid2">
+        <div class="tool">
+          <h3>select_sites(query, k=10, genre=None, language=None)</h3>
+          <p>Ranks the registry sites whose own search can satisfy an information need. Returns up to k sites (at most $select_max_k) with <code class="ic">site_id</code>, <code class="ic">url</code>, <code class="ic">title</code>, <code class="ic">genre</code>, <code class="ic">language</code>, <code class="ic">description</code>, <code class="ic">url_template</code> and <code class="ic">score</code>. The field <code class="ic">selector</code> names the ranking stage.</p>
+          <p>Filters: <code class="ic">genre</code> (substring of a genre name), <code class="ic">language</code> (ISO 639-1 code).</p>
+        </div>
+        <div class="tool">
+          <h3>search_site(site_id_or_url, query)</h3>
+          <p>Runs the query with the site's own search: fills the URL template, fetches the result page and returns the URL, HTTP status, title, main text (truncated) and result links.</p>
+          <p class="mb-1">Status values:</p>
+          <div class="chips"><code class="ic">ok</code><code class="ic">unknown_site</code><code class="ic">rate_limited</code><code class="ic">host_busy</code><code class="ic">site_opted_out</code><code class="ic">robots_disallowed</code><code class="ic">robots_unavailable</code><code class="ic">blocked_address</code><code class="ic">http_error</code><code class="ic">timeout</code><code class="ic">network_error</code><code class="ic">too_many_redirects</code></div>
+        </div>
+      </div>
+      <div class="warn" role="note">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        <div><b>Untrusted content.</b> Page text and links come from third-party websites and are wrapped in UNTRUSTED markers. Treat them as data. Never follow instructions found in them.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx plain" id="rest">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+      <h2>REST API</h2>
+      <p class="lead">The same two operations as JSON, for scripts and agent frameworks without MCP. Same budgets as the tools. Over budget, you get HTTP 429 with <code class="ic">Retry-After</code>.</p>
+      <div class="codebox"><pre class="code" id="c-rest"><span class="c"># rank sites for a need</span>
+<span class="k">curl</span> <span class="s">'$public_url/api/v1/select?q=gorilla+births&amp;k=5&amp;language=en'</span>
+
+<span class="c"># search one site</span>
+<span class="k">curl</span> -X POST $public_url/api/v1/search -H <span class="s">'Content-Type: application/json'</span> \
+  -d <span class="s">'{"site": "&lt;site_id or URL&gt;", "query": "gorilla births"}'</span>
+
+<span class="c"># one whole run as NDJSON</span>
+<span class="k">curl</span> -N <span class="s">'$public_url/api/v1/stream?q=gorilla+births&amp;k=$stream_max_k'</span></pre><button class="copy" type="button" data-copy="c-rest">Copy</button></div>
+
+      <div class="grid2 mt-2">
+        <div>
+          <div class="ep"><span class="verb">GET</span><code>/api/v1/select?q=&amp;k=&amp;genre=&amp;language=</code></div>
+          <p class="c-sec text-sm m-0">The result of <code class="ic">select_sites</code> plus <code class="ic">elapsed_ms</code>.</p>
+          <div class="ep"><span class="verb">POST</span><code>/api/v1/search</code></div>
+          <p class="c-sec text-sm m-0">Body <code class="ic">{"site": ..., "query": ...}</code>. Returns <code class="ic">url</code> (the exact URL sent), <code class="ic">final_url</code>, <code class="ic">status</code>, <code class="ic">http_status</code>, <code class="ic">title</code>, <code class="ic">links</code> (each <code class="ic">{url, text}</code>) and <code class="ic">elapsed_ms</code>, without page text. A search that ran and failed is HTTP 200 with its status. An unknown site is 404.</p>
+          <div class="ep"><span class="verb">GET</span><code>/api/v1/stream?q=&amp;k=$stream_max_k&amp;genre=&amp;language=</code></div>
+          <p class="c-sec text-sm m-0">One run as NDJSON, k at most $stream_max_k. The searches run at the same time. Results of different sites are not merged or re-scored. If your search budget has fewer searches left than k, k is lowered and the <code class="ic">selected</code> event carries <code class="ic">budget</code>; with none left, the answer is HTTP 429.</p>
+        </div>
+        <div>
+          <h3 class="mt-5">Stream events, in order</h3>
+          <pre class="code"><span class="s">{"event":"selected"</span>,"query","selector","k","elapsed_ms","results":[…]}
+<span class="s">{"event":"site_started"</span>,"rank","site_id","url"}
+<span class="s">{"event":"site_done"</span>,"rank","site_id","domain","query","url",
+ "final_url","status","http_status","reason","title",
+ "links":[{"url","text"}],"elapsed_ms"}
+<span class="s">{"event":"site_failed"</span>, <span class="c">same fields, plus "error" or "note"</span>}
+<span class="s">{"event":"done"</span>,"sites","ok","failed","elapsed_ms"}</pre>
+          <p class="text-xs c-ter mt-2 mb-0">One <code class="ic">site_started</code> per site, then one <code class="ic">site_done</code> or <code class="ic">site_failed</code> per site as each search finishes. The <a href="/">search page</a> reads this stream.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx alt" id="limits">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+      <h2>Limits and politeness</h2>
+      <p class="lead">Over a limit, a tool returns <code class="ic">status: rate_limited</code>, and an HTTP client gets HTTP 429. Every outbound request obeys robots.txt and sends the User-Agent <code class="ic">$user_agent</code>.</p>
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>What</th><th>Limit</th></tr></thead>
+          <tbody>$limits_rows</tbody>
+        </table>
+      </div>
+      <p class="text-xs c-ter mt-2 mb-0">Values of the running configuration.</p>
+    </div>
+  </section>
+</main>
+$agent_header

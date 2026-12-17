@@ -1,0 +1,109 @@
+# R4 coverage sample, query rule 2 (items): site search queries from the LLM annotation.
+# Made by: uv run python scripts/r4_item_queries.py --site-ids data/r4_site_ids_core_random.txt --annotation-dir datasets/part/llm_annotated_core --output data/r4_site_ids_core_random_items.txt
+# query_rule: items
+# Rule: query 1 = first usable `items` entry, query 2 = second (fallback: `topics` entries);
+#   usable = 1-6 words after stripping end punctuation, not a generic word; text as written.
+# Same site IDs and order as the source file; `# missing <site_id>` = not annotated at generation time.
+# Format: site_id<TAB>query 1<TAB>query 2.
+# Use: wsa coverage --site-ids data/r4_site_ids_core_random_items.txt --input-dir datasets/part/fetched_sites_core
+# Counts: sites 100; 2 queries 13; 1 query 0; 0 queries 1; missing 86.
+# missing f905072d8aa2bfc46ff26bb1d8588121
+# missing a47e9b6eb44a8198b032573d99ffe956
+# missing 58c5fbe67a481aa406e64251f8a9108f
+# missing 8f5dd000df50e34018ad5e8785e98ba1
+# missing 8b644ed8f5374e02543edc54e4975030
+# missing 4858453742ff3ffd870d1f74392a2a2f
+cbf3323ac2224019cd4aee869965db06	photography services	portfolio images
+# missing 2b0f260b5961e1400beee1e1eacb3cb2
+# missing 7b10501ecc179cbb9f04197bb1777791
+# missing 5b29b195f5ed69e7623e84e5170140ac
+# missing 53cae4fbe55efcd400b1897a5c851c02
+# missing 1fb731fd5c18e5e887b2e8444a306f19
+# missing ef3552960c8a4879677afc5bbc0bcf99
+# missing 6ad7d86672128508c8ba3e6f0556d6f9
+# missing a153edf60ca14f98eb42620465a9342e
+# missing d576d8927eb44e14027eeb1eb988dbca
+# missing 25decbf804dfbde019bb305eb2666ed6
+# missing bbbfc5e2775bc03b81a0e43af86ba490
+# missing c46cd704c7e2b7196e3d3520c5b639ff
+# missing d59a657a27894ca3d26593ea68ab107e
+# missing cf1125846f5175fad27074c0c7afa306
+# missing 308a5d74f15b7646587466263bfccc5c
+# missing 84a6141b2fc796c2855a17344fa0825b
+# missing a2615696d7b00a2dc3d2ebff9fb22db6
+# missing e60ba0057018cb47e889e79181aea6ec
+# missing ab563fe90aa95230b2a076e6caf72138
+# missing 1031ec10f2d4ff5349a7052729ae4b11
+# missing 955099c176ac2e7b161790e947139245
+# missing a50c17471f75d9f0348009772b74bb01
+# missing fc8e009948fbe7ab01af656e6f9b47b0
+# missing c22e703755c166ad912d5e1ab31319d2
+# missing 11a46b98ae0aa1ab5e5707cb09994dd1
+# missing 478f980a6363c80a4fcbce924cd32fd6
+# missing 8a17972b066f6dc41f6a026f6abf11aa
+# missing 1ef54a05111fe34a11247ab7fc1b0c0b
+# missing 6396c5402572143ffcd7617a1c9e5af6
+# missing 71663818af56aaacfb97de87b36964b0
+# missing 8d12fe3043a8d680b00401d40b60107e
+# missing 0187add7950d47dc3226def1a21c5ff7
+# missing 72209a5d322989d7eb12aecbd20238ae
+# missing a8a5e182268425d3091e1ae764df1441
+# missing 71969863297366b874aac667ba8ddf76
+# missing 5ef1f7cb6a7b273256887a99a7929a69
+# missing 7eb8a0969a1ed2715b25c0a42cb56a52
+# missing 519e7a2fb858def7183f4d20fc8a688e
+7a0b994d09c0a749c98984f2ce2a30ad	Vision Profile app	Case History app
+# missing 5f56c688c87322504b9a52e5d37f225a
+# missing aba129d4563d58c29b124dd33258c16e
+76e8e52e0dc829302e3507c722428530	lesson packages	instructor profiles
+# missing 0962c0655be585f65888bd0f41b990d6
+676742d5515adefb341b2c28ab17a220	classic cars	luxury cars
+# missing ecfa83e90399b139c0872dfd9284a310
+# missing 6f14fa0442d964291a053da0d17eacbe
+# missing b0b33dcb4998321484611c4e2a53277c
+# no usable query 41ba3738a57377677e3ae5bc8f4cab88
+# missing f2b9e58d550bf0912794c1a7d170dedb
+# missing 3a1a65f680c44490cfa8f0a5d092ae20
+# missing 22121bcf163c23a9b1e0a8c03a3088e8
+# missing 8b8991f9068ed6ae1ee9b35876a2c47b
+# missing 4ec6eb12c57b8fea7f508bbef80487a2
+# missing fce05718c28c029e8f680f9ad273afc2
+# missing 665335452764bc09a5ad99083994db6b
+# missing 1dd4fa5453441f4cefe86fd8d3fc9526
+# missing 4df2e2dbe9110976463bdd14d5aca1b3
+# missing 2a92b6f6338cdf5efd9f45016d6136f6
+816fee68f7c7f5ad812d6e799149e6e9	Computers	Laptops
+# missing 03fab8e08e068aa05be4c7f37abafaf3
+# missing 74228ac2345db09f6378a2f3468168b1
+# missing 8bf204493dd1327520fa3aab04700f82
+# missing 7fe70178c287a097102a564897e1119a
+7980c52cf61fd5b6fbcdac81b1bf0413	Tofu	Aburaage (deep-fried tofu)
+# missing 88bb22ab88a7b90e170929f615a126ab
+# missing 39245f5670371c3ac61549855781de9d
+34300348def3520c9081c95736bb1e1d	novels	blog articles
+04bc2d9b2fd3bfda9695f526fe25f74d	treatment plans	dentist profiles
+# missing 2557f133ee2d084f5d55ef92c667c4f1
+# missing db92b72b266709051930870e99314735
+# missing 2a116db884ec89f9bb1ace13a94f68a9
+# missing 929d6377534e66e3b3e6cca970bdd5d4
+# missing 4e28fceacfd374d6dec19b5162beec3f
+# missing 1d55157781ac8625347c620500745ded
+93d62c7608796e8568b5077cf17a6e75	Recycling guides	Information on collection services for individuals
+# missing 2185104e7e55986f5357e45833b4cab6
+# missing eee70264d30d3a34214045ea19c97e16
+6059caf6e3aacd817e1d9e3f27042f20	Studio ISO 50	Studio ISO 60
+# missing 0dfb52b9fc2dfc0dc21b4cf6648aca64
+# missing 8b8f32eb360387329a7c054db6d08808
+# missing 0f89650719a9a6a59a99b374bc355279
+# missing 960859929b27b0e529e58742b2670355
+# missing 1a425152cf66c41ef7389fb0891e5efa
+b9d150bf9c46271a1dedf1bc14eeb5a0	artwork	books
+# missing c121890639bca3bc208765d2ac7025ca
+# missing 3ce688194ebe757c6f399dbab69db80f
+# missing 6519f63a36d7b8d1a08fc62b35260163
+# missing a530ecd556d13eff9be77da1b6449dff
+279a26d3968874608941be8b067d7134	articles on river conservation	studies on hydropower retechnologization
+# missing db9009cbdfb355552154998272da9f45
+# missing 843665176ee1b14214134b6b413a80fb
+# missing 047d2affb0874e0ef5358f1240ed1b15
+f84dd5b31d6afce483a92e143afe518c	inspection reports	sample reports

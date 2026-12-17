@@ -1,0 +1,15 @@
+# Cloudflare Tunnel configuration for the WebSearchActions MCP server (example).
+# Copy to ~/.cloudflared/config.yml and replace <TUNNEL_ID> and mcp.example.org.
+# Created with: cloudflared tunnel create websearchactions-mcp
+#               cloudflared tunnel route dns websearchactions-mcp mcp.example.org
+tunnel: <TUNNEL_ID>
+credentials-file: /home/<user>/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: mcp.example.org
+    path: ^/mcp
+    service: http://127.0.0.1:8000
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 60s
+  - service: http_status:404

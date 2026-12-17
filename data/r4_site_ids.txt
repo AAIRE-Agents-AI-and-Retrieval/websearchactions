@@ -1,0 +1,61 @@
+# R4 coverage pilot sample: the 50 sites and 100 queries of the E4 pilot run of `wsa coverage`.
+# Format: site_id<TAB>query 1 (top1_term)<TAB>query 2 (top2_terms).
+# Source: results/site_vs_web_coverage.json run.sampled_site_ids (sample order) and the
+#   queries of datasets/part/coverage/site_vs_web_coverage_pairs.jsonl (run started
+#   2026-12-09T20:58:26+00:00; input fetched_sites_pilot; seed 13; --sites 50).
+# Drawn with random.Random(13) from the 196 eligible of 220 ok sites that the
+#   still-running pilot crawl had written then (low site_id range only), so it is NOT a
+#   registry-wide random sample. The queries are frozen here because the pilot input grew
+#   after the run, which changes the IDF and so 13 of the 100 generated queries.
+# Kept to reproduce the pilot. Use: wsa coverage --site-ids data/r4_site_ids.txt
+#   --input-dir datasets/part/fetched_sites_pilot
+00b6423e2c98c180951bad34d17fd7fe	christodoulou	christodoulou können
+00c6f212db970bde11489d5f35b5d0fa	tequila	tequila sabor
+025e2999e9cdac4093dcc715c50137bf	beach	beach christmas
+02a2255abfb2cb04545607a9b6ac97e2	acupuncture	acupuncture énergétique
+0079ec2700f5a93bbf176b600bda49b3	kronos	kronos vader
+02197eeff482f4412147d29224a2b5db	nutraceutical	nutraceutical manufacturing
+009cdc6b5b6d875c802be7d406218541	stradale	stradale vibranti
+02306879fd6ae965c73000e8c07d0e78	employee	employee employees
+005c8fec16dffb609d9be25c9ef4af48	valérie	valérie sport
+00960dcbed414091a251802452278959	esim	esim seyahat
+0212fc0917a4a664e7468b2c84fad31f	garantia	garantia imobiliária
+02a1a0d6fb0e23e47f4024c03174dff5	leading	leading london
+005196a5ba77eafbb0b8f8d1319d1e33	canadá	canadá ciudad
+002bb79771e13d623bd831d57cd0c3c5	australian	australian weather
+01a312e5a501e8e1d36b0530d1564279	fromage	fromage burgers
+008d3401169b6bab5f7a704ca747a622	gatineau	gatineau paiement
+00c8e5fc4b7dcd0888d5ebd6c16186a9	people	people leaders
+0015adb5a62558ee6750271f3d25abfc	pića	pića više
+0149f58ab11a039f53722347b79511f2	yhteydessä	yhteydessä joka
+0050daba8848655fb5df364489029c43	energie	energie nunta
+02a1cdd99bf47fd60fa218dd791e5182	vairāk	vairāk sāpes
+01f46c76461c019d6fd007b36d4f5772	starlink	starlink opens
+000a8652aa02b857312afd090cd5b906	kontakt	kontakt snekker
+00bfb6ca7e9ac27fcc4d268cdd76a4cf	east	east houston
+02917a5875e087c256ef765ea2ea8aab	adam	adam shows
+002efbd624b184df5710676402983510	pllc	pllc king
+00b7eef17d4ca0785d61e2e7802ab872	kindergarten	kindergarten bretten
+0156f9ca2476b5cf0da236ab7af2e24c	water	water osmosis
+014d84415770f7027804d07553bb59cd	cyprus	cyprus mediterranean
+00583e5df90438225069cfab118759fd	salumificio	salumificio maniago
+00b2dee1c7aca953ac31fb5d3286b418	cutting	cutting plasma
+00f83a0446c4707fa9ba3aa66a0a7a6d	estate	estate probate
+0294de4309c470c9fe7301dca476bc45	dress	dress clothing
+0182e65beb855d726a54502ecfe083a9	atvēršana	atvēršana slēdzeņu
+01b1c63f70f9ea480515c0e7c24bf4ce	vinyl	vinyl records
+01c08ae0194f3d9661969603b09e2c9b	είναι	είναι στην
+014699bb20c57cfad32879ed6718b729	mining	mining industry
+0108f1dd300654449ad9700bdc8e61e6	jahr	jahr kunden
+026456fe36fd274efef4143e61143a1d	locataires	locataires projets
+00d8ee751e562c52c4988ede77009b5c	conversations	conversations sports
+004b711244b9cee0869351be8a673992	combien	combien accorder
+00ed6cababc6115966a7e4ff6843955c	transformation	transformation parcours
+01ec3ad82c0e23178b938c0a162bf0c8	northwest	northwest pacific
+022f90163afbbd6b81e130c0da468fc6	sekt	sekt gols
+01538edae8514921d06e565b31870015	harbor	harbor street
+01ba0292a631beca22c3a3d2f8ec009c	missar	missar skratta
+0057a9e308a7a6dd5944cb58544ac102	jeho	jeho drum
+014f201bb9bd6f8b2ed8ff1cc0d83952	freispiele	freispiele willkommensbonus
+0150b128e4cd234199f652f499405e99	galerie	galerie enterrement
+01a9184e97e069ca94befc416214a9b1	admin	admin technologijos

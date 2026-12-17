@@ -1,0 +1,109 @@
+# R4 coverage sample, query rule 3 (llm_site_lang): LLM-written site search queries in the site language.
+# Made by: uv run python scripts/r4_llm_queries.py --site-ids data/r4_site_ids_core_random.txt --input-dir datasets/part/fetched_sites_core --output data/r4_site_ids_core_random_llm.txt
+# query_rule: llm_site_lang
+# Model: gemma4-31b-it on endpoint innkube, temperature 0, JSON output; prompt sha256: e7c3164a0cf20ddc5d396f6bd8d5ccf58be81f54bf1e60f9e90cd46dbc60f6d6
+# Input per site: homepage title, meta description, main text (first 3000 chars), language fields.
+# Rule: exactly 2 distinct queries of 1-5 words, in the site's content language, no brand/navigation words; 1 retry, then `# no usable query <id>`.
+# Same site IDs and order as the source file. Format: site_id<TAB>query 1<TAB>query 2.
+# Use: wsa coverage --site-ids data/r4_site_ids_core_random_llm.txt --input-dir datasets/part/fetched_sites_core
+# Counts: sites 100; 2 queries 100; no usable query 0; no content 0; no record 0.
+f905072d8aa2bfc46ff26bb1d8588121	Immobilienverkauf Kassel	Verwalterwechsel Kosten
+a47e9b6eb44a8198b032573d99ffe956	audit énergétique	décret tertiaire
+58c5fbe67a481aa406e64251f8a9108f	stålbandning	sträckfilm
+8f5dd000df50e34018ad5e8785e98ba1	armored Cadillac Escalade	BR6 protection
+8b644ed8f5374e02543edc54e4975030	emergency vets	pets for adoption
+4858453742ff3ffd870d1f74392a2a2f	KOSGEB danışmanlığı	vergi danışmanlığı
+cbf3323ac2224019cd4aee869965db06	servizi matrimonio	foto gravidanza
+2b0f260b5961e1400beee1e1eacb3cb2	slot gacor malam ini	slot bet 200
+7b10501ecc179cbb9f04197bb1777791	restaurationslokaler København	investeringsejendom
+5b29b195f5ed69e7623e84e5170140ac	élection de la reine	thèmes du carnaval
+53cae4fbe55efcd400b1897a5c851c02	AC installation	duct cleaning
+1fb731fd5c18e5e887b2e8444a306f19	ハマナス	植物細胞水
+ef3552960c8a4879677afc5bbc0bcf99	Windsorknoten Anleitung	Fliege binden
+6ad7d86672128508c8ba3e6f0556d6f9	soins palliatifs	dialyse péritonéale
+a153edf60ca14f98eb42620465a9342e	recours collectif	lutter contre le nucléaire
+d576d8927eb44e14027eeb1eb988dbca	akun pro	daftar gim
+25decbf804dfbde019bb305eb2666ed6	Paralympic Games 2024	long jump
+bbbfc5e2775bc03b81a0e43af86ba490	condos for sale	mortgage guide
+c46cd704c7e2b7196e3d3520c5b639ff	offerte luce gas	energia rinnovabile
+d59a657a27894ca3d26593ea68ab107e	kasus korupsi Depok	publikasi press release
+cf1125846f5175fad27074c0c7afa306	AI RPA 解決方案	智慧工廠數位轉型
+308a5d74f15b7646587466263bfccc5c	restauration ours	atelier macramé
+84a6141b2fc796c2855a17344fa0825b	downsizing assistance	estate clearouts
+a2615696d7b00a2dc3d2ebff9fb22db6	Book of Ra	kostenlose Spielautomaten
+e60ba0057018cb47e889e79181aea6ec	电子产品回收	现场数据销毁
+ab563fe90aa95230b2a076e6caf72138	арочные ангары	зернохранилища
+1031ec10f2d4ff5349a7052729ae4b11	systèmes d’extrusion	alimentation animale
+955099c176ac2e7b161790e947139245	gestión de agenda	asistente virtual administrativa
+a50c17471f75d9f0348009772b74bb01	led in stucwerk	verlichting in plafond
+fc8e009948fbe7ab01af656e6f9b47b0	4 bedroom floor plans	pet policy
+c22e703755c166ad912d5e1ab31319d2	intuitive eating	ADHD nutrition support
+11a46b98ae0aa1ab5e5707cb09994dd1	cimento e areia	torneiras e sanitários
+478f980a6363c80a4fcbce924cd32fd6	asbestos abatement	site survey
+8a17972b066f6dc41f6a026f6abf11aa	global rankings	international competitions
+1ef54a05111fe34a11247ab7fc1b0c0b	wedding floral arrangements	event floral design
+6396c5402572143ffcd7617a1c9e5af6	cura della pelle giapponese	gestione gemelli
+71663818af56aaacfb97de87b36964b0	Aggressionsverhalten lösen	Einzelcoaching Welpen
+8d12fe3043a8d680b00401d40b60107e	Raponsje tickets	vrijwilliger worden
+0187add7950d47dc3226def1a21c5ff7	triple room	breakfast buffet
+72209a5d322989d7eb12aecbd20238ae	คลิปหลุด OnlyFans	หนังAVซับไทย
+a8a5e182268425d3091e1ae764df1441	cartouches compatibles	installer cartouche encre
+71969863297366b874aac667ba8ddf76	AI infrastructure	chess bot
+5ef1f7cb6a7b273256887a99a7929a69	Verkehrswertgutachten	Grundstücksbewertung
+7eb8a0969a1ed2715b25c0a42cb56a52	wedding dj	openingsdans
+519e7a2fb858def7183f4d20fc8a688e	implantes de columna	instrumental quirúrgico trauma
+7a0b994d09c0a749c98984f2ce2a30ad	inventory management	customer appointment calendar
+5f56c688c87322504b9a52e5d37f225a	starting solids	developmental milestones
+aba129d4563d58c29b124dd33258c16e	veg tan leather benefits	leather supplier directory
+76e8e52e0dc829302e3507c722428530	automatic driving lessons	theory test support
+0962c0655be585f65888bd0f41b990d6	hardwood refinishing	custom showers
+676742d5515adefb341b2c28ab17a220	samochody klasyczne	wynajem na wesele
+ecfa83e90399b139c0872dfd9284a310	usinage de précision	traitement de surface
+6f14fa0442d964291a053da0d17eacbe	pointillist paintings	mixed media art
+b0b33dcb4998321484611c4e2a53277c	naprawa sprzętu	serwis elektroniki
+41ba3738a57377677e3ae5bc8f4cab88	domain for sale	resources
+f2b9e58d550bf0912794c1a7d170dedb	fonduri europene	plan de afaceri
+3a1a65f680c44490cfa8f0a5d092ae20	École du Dos	thalasso wellness break
+22121bcf163c23a9b1e0a8c03a3088e8	điều dưỡng Nhật Bản	điểm chuẩn ngành Dược
+8b8991f9068ed6ae1ee9b35876a2c47b	media plans	creative advertising
+4ec6eb12c57b8fea7f508bbef80487a2	Satzungsreform	Wastl Nachreiner
+fce05718c28c029e8f680f9ad273afc2	resultados ligas	calendario partidos
+665335452764bc09a5ad99083994db6b	custom luxury homes	commercial retail plazas
+1dd4fa5453441f4cefe86fd8d3fc9526	Rückenschmerzen	Osteopressur
+4df2e2dbe9110976463bdd14d5aca1b3	Riesling	Spätburgunder
+2a92b6f6338cdf5efd9f45016d6136f6	ثبت نام پیش دبستانی	راهنمای والدین
+816fee68f7c7f5ad812d6e799149e6e9	hard drive shredding	laptop recycling cost
+03fab8e08e068aa05be4c7f37abafaf3	ブルーベリー 苗	育て方
+74228ac2345db09f6378a2f3468168b1	Stallvorhang	Kälteschutzvorhang
+8bf204493dd1327520fa3aab04700f82	norme di autoprotezione	previsioni meteo
+7fe70178c287a097102a564897e1119a	pest management	construction project management
+7980c52cf61fd5b6fbcdac81b1bf0413	油揚げ	秋冬商品
+88bb22ab88a7b90e170929f615a126ab	propagation classes	pollinator plants
+39245f5670371c3ac61549855781de9d	جراحی ناخن	تزریق چربی
+34300348def3520c9081c95736bb1e1d	романтични трилъри	Пратеник на полумесеца
+04bc2d9b2fd3bfda9695f526fe25f74d	esthetische tandheelkunde	preventieve behandelingen
+2557f133ee2d084f5d55ef92c667c4f1	Charlie King	reality TV stars
+db92b72b266709051930870e99314735	hair loss treatment	scalp massage
+2a116db884ec89f9bb1ace13a94f68a9	gebrauchte Kastenwagen	Luxus Liner
+929d6377534e66e3b3e6cca970bdd5d4	pain management	palliative care
+4e28fceacfd374d6dec19b5162beec3f	pricing	wedding albums
+1d55157781ac8625347c620500745ded	gut health	metabolic health
+93d62c7608796e8568b5077cf17a6e75	recycle old watches	jewelry donation tax deduction
+2185104e7e55986f5357e45833b4cab6	sesiones de embarazo	paquetes de fotos
+eee70264d30d3a34214045ea19c97e16	diagnostyka silnika	naprawa motocykli
+6059caf6e3aacd817e1d9e3f27042f20	Ausstattungsliste	Videodrehs
+0dfb52b9fc2dfc0dc21b4cf6648aca64	conseils photo débutant	tests appareils photo
+8b8f32eb360387329a7c054db6d08808	access control systems	vault doors
+0f89650719a9a6a59a99b374bc355279	高等数学讲义	数一真题
+960859929b27b0e529e58742b2670355	reflecții despre viață	călătorii
+1a425152cf66c41ef7389fb0891e5efa	tersine görsel arama	yapay zeka videoları
+b9d150bf9c46271a1dedf1bc14eeb5a0	The Modern Totemist	animal totems
+c121890639bca3bc208765d2ac7025ca	βυζαντινή μουσική	ψαλμοί του δαυίδ
+3ce688194ebe757c6f399dbab69db80f	personalised care	vacancies
+6519f63a36d7b8d1a08fc62b35260163	sniper history	Secret Commandos
+a530ecd556d13eff9be77da1b6449dff	holiday apartments	Kronplatz ski-resort
+279a26d3968874608941be8b067d7134	alternative hidrocentrale	protecția râurilor
+db9009cbdfb355552154998272da9f45	maquillage mariage	prothésiste ongulaire
+843665176ee1b14214134b6b413a80fb	preventative maintenance	warehouse management
+047d2affb0874e0ef5358f1240ed1b15	horticulture education	community events
+f84dd5b31d6afce483a92e143afe518c	thermal imaging	pre-purchase inspection

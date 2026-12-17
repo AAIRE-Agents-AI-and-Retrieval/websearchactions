@@ -1,0 +1,23 @@
+**/__pycache__/
+datasets/
+temp/
+var/
+.env
+.idea
+.vscode
+.venv/
+.ruff_cache/
+.pytest_cache/
+.uv-cache/
+.claude/
+
+# paper build outputs
+paper/*.aux
+paper/*.log
+paper/*.pdf
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

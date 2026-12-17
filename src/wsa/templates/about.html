@@ -1,0 +1,99 @@
+$header
+<main class="human-only max-w-4xl mx-auto px-4 md:px-8 pt-10 md:pt-16 pb-16">
+  <h1 class="m-0 text-3xl font-bold tracking-tight">About WebSearchActions</h1>
+  <p class="c-sec mt-3 mb-10 text-base leading-relaxed">Many websites run their own search. WebSearchActions finds the sites whose search fits an information need and sends the need to them. It is federated search, with the open web as the set of engines.</p>
+
+  <section class="card" aria-labelledby="hero-h">
+    <h2 id="hero-h" class="m-0 text-lg font-semibold">One engine, or the sites' own search</h2>
+    <p class="c-sec text-sm mt-1 mb-5">A general web engine answers from one index. A site's own search answers from the site's pages, including pages the engine does not index or does not rank high.</p>
+    <div class="vs-grid">
+      <div class="panel">
+        <h3>One web engine</h3>
+        <p class="lede">one list, from one index</p>
+        <svg class="dia" viewBox="0 0 320 170" role="img" aria-label="The need goes to one web engine, which returns one list.">
+          <rect class="box" x="10" y="65" width="70" height="36" rx="18"/><text x="45" y="87" text-anchor="middle" class="strong">need</text>
+          <path class="ln" d="M80 83 H118"/>
+          <rect class="boxp" x="118" y="55" width="92" height="56" rx="10"/><text x="164" y="80" text-anchor="middle" class="strong">web engine</text><text x="164" y="97" text-anchor="middle">one index</text>
+          <path class="ln" d="M210 83 H240"/>
+          <rect class="box" x="240" y="35" width="70" height="96" rx="8"/>
+          <rect class="r3" x="250" y="47" width="50" height="6" rx="3"/><rect class="r2" x="250" y="63" width="42" height="6" rx="3"/>
+          <rect class="r2" x="250" y="79" width="48" height="6" rx="3"/><rect class="r2" x="250" y="95" width="36" height="6" rx="3"/><rect class="r2" x="250" y="111" width="44" height="6" rx="3"/>
+          <text x="275" y="152" text-anchor="middle" class="dim">one list</text>
+        </svg>
+      </div>
+      <div class="panel">
+        <h3>Federated: many site engines</h3>
+        <p class="lede">the agent selects sites, each answers from its own search</p>
+        <svg class="dia" viewBox="0 0 320 170" role="img" aria-label="The need goes to an agent, which selects four sites; each site answers from its own search.">
+          <rect class="box" x="4" y="65" width="56" height="36" rx="18"/><text x="32" y="87" text-anchor="middle" class="strong">need</text>
+          <path class="ln" d="M60 83 H86"/>
+          <rect class="boxp" x="86" y="55" width="78" height="56" rx="10"/><text x="125" y="80" text-anchor="middle" class="strong">agent</text><text x="125" y="97" text-anchor="middle">selects sites</text>
+          <path class="lna" d="M164 83 C180 83 180 22 200 22"/><path class="lna" d="M164 83 C182 83 182 63 200 63"/>
+          <path class="lna" d="M164 83 C182 83 182 104 200 104"/><path class="lna" d="M164 83 C180 83 180 145 200 145"/>
+          <rect class="boxa" x="200" y="8" width="114" height="28" rx="8"/><text x="257" y="26" text-anchor="middle">virunga.org</text>
+          <rect class="boxa" x="200" y="49" width="114" height="28" rx="8"/><text x="257" y="67" text-anchor="middle">igcp.org</text>
+          <rect class="boxa" x="200" y="90" width="114" height="28" rx="8"/><text x="257" y="108" text-anchor="middle">animals.net</text>
+          <rect class="boxa" x="200" y="131" width="114" height="28" rx="8"/><text x="257" y="149" text-anchor="middle">genregis.com</text>
+        </svg>
+      </div>
+    </div>
+    <p class="src mb-0">Example sites: the rerank top 4 for the need "database of individual gorilla profiles and family trees" (paper Figure 1).</p>
+    <div class="mt-6 pt-5 bd-t grid gap-4 md:grid-cols-[auto_1fr] items-center">
+      <div class="big">$missing_big</div>
+      <div>
+        <p class="m-0 text-sm c-pri font-medium">of a site's top-10 search results are, on average, missing from Brave's top 20 for the same query restricted to that site.</p>
+        <div class="meter-wrap mt-3" role="img" aria-label="$missing_aria">$meter</div>
+        <div class="legend"><span>0%</span><span>mean $missing_mean, 95% CI $missing_lo–$missing_hi</span><span>100%</span></div>
+      </div>
+    </div>
+    <p class="src mb-0">$scored_sites scored sites out of $sampled_sites random core sites. Each site's own top 10 vs. Brave's top 20 with <code>site:</code>. Without <code>site:</code>, Brave misses $missing_no_site. Single sites vary widely. Result links are extracted with a heuristic, and the queries are homepage terms. Source: <code>results/site_vs_web_coverage_core_idf.md</code>.</p>
+  </section>
+
+  <section class="sec $stats_class" aria-label="Key numbers">
+    <div class="card stat"><b>$declared_sites</b><span>websites declare a search endpoint in schema.org SearchAction markup.</span></div>
+    $count_stat
+    <div class="card stat"><b>$rerank_ndcg</b><span>nDCG@10 of our site selector on $needs judged needs.</span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>The agent acts as a broker. First it selects sites, then it sends the need to their own search. Results of different sites stay apart: we do not merge or re-score them.</p>
+    <div class="steps mt-5">
+      <div class="card"><span class="n">1</span><h3>Need</h3><p class="c-sec">You or your agent write an information need in plain words.</p><code>database of individual gorilla profiles and family trees</code></div>
+      <div class="card"><span class="n">2</span><h3>Select sites</h3><p class="c-sec">A reranker reads the need and each site's record and ranks the sites.</p><code>virunga.org · https://virunga.org/?s=<i>{search_term_string}</i></code></div>
+      <div class="card"><span class="n">3</span><h3>Search each site</h3><p class="c-sec">The URL template is filled with the need, and the site's own result page is read.</p><code>https://virunga.org/?s=database+of+individual+gorilla+profiles+and+family+trees</code></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="sel-h">
+    <h2 id="sel-h">Selecting sites</h2>
+    <p>We built a benchmark of $needs judged information needs. A reranker that reads each site's description ranks the right sites far higher than lexical matching or site popularity.</p>
+    <div class="card mt-4">
+      <div class="bars" role="img" aria-label="$ndcg_label">$ndcg_bars</div>
+      <p class="src mb-0">nDCG@10 over all $needs judged needs, axis from 0 to 1. Source: <code>paper/numbers.tex</code>.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fun-h">
+    <h2 id="fun-h">From markup to results</h2>
+    <p>Sites announce their search in schema.org SearchAction markup. We collect these records, test the endpoints and describe the sites that work.$core_share Of the random declared endpoints we tested, $endpoints_worked worked.</p>
+    <div class="card mt-4">
+      <div class="bars" role="img" aria-label="$funnel_label">$funnel_bars</div>
+      <p class="src mb-0">Bar width is log10(n) / log10(10,081,308), so each step stays visible; the drops are larger than they look. Source: <code>paper/numbers.tex</code>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="bot" aria-labelledby="bot-h">
+    <h2 id="bot-h">For website operators</h2>
+    <p>This service fetches search result pages of registry sites only when a user or an agent asks for it. It sends the User-Agent <code class="ic">$user_agent</code>.</p>
+    <p>It obeys robots.txt (product token <code class="ic">WebSearchActionsResearchBot</code>), sends at most one request per second to a host and at most $host_per_day searches per host per day, and fetches only the search URL your site declares in its SearchAction markup. It does not crawl or follow links. To opt out, disallow the bot in robots.txt, or contact us to put your domain on the denylist.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="lim-h">
+    <h2 id="lim-h">Limits of this work</h2>
+    <p>WebSearchActions is a first step towards federated search over the open web. We do not yet merge results across sites or measure what agents gain from them.</p>
+    <p>Paper: <a href="https://arxiv.org/abs/2612.26861">arXiv:2612.26861</a>. Data: <a href="https://huggingface.co/datasets/aaire/websearchactions">Hugging Face</a> (CC BY 4.0). Code: <a href="https://github.com/AAIRE-Agents-AI-and-Retrieval/websearchactions">GitHub</a> (MIT).</p>
+  </section>
+
+  <p class="legal">Michael Dinzinger, Chair of Data Science, University of Passau, Innstraße 43, 94032 Passau, Germany</p>
+</main>

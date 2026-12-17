@@ -1,0 +1,10 @@
+<https://search.example.net/#website> <https://schema.org/type> <https://schema.org/WebSite> <https://search.example.net/help/>   .
+<https://search.example.net/#website> <https://schema.org/inLanguage> "de-DE" <https://search.example.net/help/>   .
+<https://search.example.net/#website> <https://schema.org/name> "SearchNet" <https://search.example.net/help/>   .
+<https://search.example.net/#website> <https://schema.org/potentialAction> _:httpscase_action <https://search.example.net/help/>   .
+<https://search.example.net/#website> <https://schema.org/url> <https://search.example.net/> <https://search.example.net/help/>   .
+<https://search.example.net/help/> <https://schema.org/type> <https://schema.org/WebPage> <https://search.example.net/help/>   .
+<https://search.example.net/help/> <https://schema.org/name> "Help Page" <https://search.example.net/help/>   .
+_:httpscase_action <https://schema.org/type> <https://schema.org/SearchAction> <https://search.example.net/help/>   .
+_:httpscase_action <https://schema.org/query-input> "optional name=query" <https://search.example.net/help/>   .
+_:httpscase_action <https://schema.org/target> "https://search.example.net/find?q={query}" <https://search.example.net/help/>   .

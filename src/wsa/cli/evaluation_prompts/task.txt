@@ -1,0 +1,3 @@
+Answer the following user question.
+
+Question: {question}

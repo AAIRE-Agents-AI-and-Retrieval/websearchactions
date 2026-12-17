@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-view="$view">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="alternate" type="text/markdown" href="$twin" title="Markdown for agents">
+<link rel="preload" href="/static/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/wsa.css?v=$v">
+<link rel="stylesheet" href="/static/uno.css?v=$v">
+<script src="/static/wsa.js?v=$v" defer></script>
+</head>
+<body>
+<div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g><path class="w1" d="M-80 250 C 220 160 420 330 720 260 C 1020 190 1220 300 1520 230 L1520 900 L-80 900 Z"/><path class="w2" d="M-80 470 C 260 390 460 560 780 480 C 1080 405 1260 520 1520 450 L1520 900 L-80 900 Z"/><path class="w3" d="M-80 690 C 240 620 520 770 820 700 C 1100 635 1280 730 1520 670 L1520 900 L-80 900 Z"/></g></svg></div>
+$body
+$agent
+<footer class="ftr">
+  <p>WebSearchActions is a research service of the Chair of Data Science, University of Passau. It searches websites through their own search and obeys robots.txt. No availability guarantee, no cookies, no tracking. <a href="/about">About</a> · <a href="/api">API</a> · <a href="/about#bot">Our crawler</a> · <a href="/llms.txt">llms.txt</a></p>
+</footer>
+<div class="vs" id="vs">
+  <nav aria-label="View"><span class="thumb" aria-hidden="true"></span><a data-view="human" href="$path"$human_current>Human</a><a data-view="agent" href="$path?view=agent"$agent_current>Agent</a></nav>
+  <button class="handle" type="button" aria-label="Show the human/agent switch"></button>
+</div>
+</body>
+</html>

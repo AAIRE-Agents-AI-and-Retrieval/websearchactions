@@ -1,0 +1,73 @@
+$header
+<main class="human-only" id="app" data-state="idle" data-sites="$site_count" data-deadline="$deadline" data-max-k="$stream_max_k">
+  <section class="hero flex flex-col items-center justify-center px-4 pt-6 pb-10">
+    <div class="w-full max-w-3xl flex flex-col items-center gap-7">
+      <div class="text-center">
+        <h1 class="m-0 text-3xl md:text-4xl font-bold tracking-tight">Ask the sites that know</h1>
+        <p class="c-sec text-base mt-3 mb-0">We find websites whose own search can answer your need, then search each of them.</p>
+      </div>
+
+      <form id="qform" class="w-full flex flex-col items-center gap-5" role="search" action="/" method="get">
+        <div class="sbw w-full" id="sbw">
+          <div class="sbi">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <label for="q" class="sr-only">Information need</label>
+            <input id="q" name="q" autocomplete="off" maxlength="$max_query_chars" placeholder="Describe what you are looking for" value="">
+            <button class="btn btn-primary go" id="go" type="submit">Search</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Options">
+          <label class="chip chip-active"><span class="sr-only">Number of sites</span><select name="k" id="k">$k_options</select><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+          <label class="chip"><span class="sr-only">Language</span><select name="language" id="language">$language_options</select><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+          <label class="chip"><span class="sr-only">Genre</span><select name="genre" id="genre">$genre_options</select><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+        </div>
+      </form>
+      <noscript><p class="notice text-sm c-sec m-0">The live search needs JavaScript. Without it, use the <a href="/api">REST API</a> or the MCP endpoint.</p></noscript>
+    </div>
+  </section>
+
+  <section class="ovw max-w-5xl mx-auto px-4 pb-16" id="ovw" aria-labelledby="ovw-h">
+    <h2 id="ovw-h" class="ovw-h">How it works</h2>
+    <ol class="ovw-steps">
+      <li class="ovw-step here" aria-current="step">
+        <span class="ovw-ic" aria-hidden="true"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M14 8l3 3"/></svg></span>
+        <div><div class="ovw-t"><span class="ovw-n">Need</span><span class="sr-only">(current step)</span></div><p>Describe what you are looking for, in plain words.</p></div>
+      </li>
+      <li class="ovw-arrow" aria-hidden="true"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="ovw-step">
+        <span class="ovw-ic" aria-hidden="true"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h7"/><path d="M3.5 6l1.2 1.2L6.8 5"/><path d="M3.5 12l1.2 1.2 2.1-2.2"/><circle cx="5" cy="18" r="1.2"/></svg></span>
+        <div><div class="ovw-t"><span class="n">1</span><span class="ovw-n">Select sites</span></div><p>We rank the sites whose own search fits your need.</p></div>
+      </li>
+      <li class="ovw-arrow" aria-hidden="true"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="ovw-step">
+        <span class="ovw-ic" aria-hidden="true"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18.4 18.4L21 21"/></svg></span>
+        <div><div class="ovw-t"><span class="n">2</span><span class="ovw-n">Search each site</span></div><p>Each site's own search answers, one card per site.</p></div>
+      </li>
+    </ol>
+    <p class="ovw-more"><a href="/about#how-h">More in About</a></p>
+  </section>
+
+  <div class="results" id="results">
+  <section class="max-w-5xl mx-auto px-4 pb-8" aria-labelledby="s1h">
+    <div class="step-h">
+      <span class="n">1</span><h2 id="s1h">Select sites</h2>
+      <span class="sub" id="s1sub">waiting for the need</span>
+    </div>
+    <div class="sel" id="sel" aria-live="polite"></div>
+    <p class="text-xs c-ter mt-2 mb-0">The selector ranks the registry sites by their records: title, genre, language, description and search URL template.</p>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 pb-16" aria-labelledby="s2h">
+    <div class="step-h">
+      <span class="n">2</span><h2 id="s2h">Search each site</h2>
+      <span class="sub">each site's own search, one card per site, never merged</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="tally" id="tally" aria-live="polite"></div>
+      <div class="replay"><span id="clock"></span><span>live from <code class="ic">/api/v1/stream</code></span><button type="button" id="stop" hidden>Stop</button></div>
+    </div>
+    <p class="msg-box" id="msg" role="status" hidden></p>
+    <div class="lanes" id="lanes"></div>
+  </section>
+  </div>
+</main>

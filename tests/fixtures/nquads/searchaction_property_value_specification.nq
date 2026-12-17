@@ -1,0 +1,15 @@
+<https://example.org/#website> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/WebSite> <https://example.org/articles/beta/>   .
+<https://example.org/#website> <http://schema.org/inLanguage> "en-US" <https://example.org/articles/beta/>   .
+<https://example.org/#website> <http://schema.org/name> "Example Search" <https://example.org/articles/beta/>   .
+<https://example.org/#website> <http://schema.org/potentialAction> _:pvscase_action <https://example.org/articles/beta/>   .
+<https://example.org/#website> <http://schema.org/url> <https://example.org/> <https://example.org/articles/beta/>   .
+<https://example.org/articles/beta/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/WebPage> <https://example.org/articles/beta/>   .
+<https://example.org/articles/beta/> <http://schema.org/name> "Beta Article" <https://example.org/articles/beta/>   .
+_:pvscase_action <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/SearchAction> <https://example.org/articles/beta/>   .
+_:pvscase_action <http://schema.org/query-input> _:pvscase_query_input <https://example.org/articles/beta/>   .
+_:pvscase_action <http://schema.org/target> _:pvscase_entrypoint <https://example.org/articles/beta/>   .
+_:pvscase_query_input <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/PropertyValueSpecification> <https://example.org/articles/beta/>   .
+_:pvscase_query_input <http://schema.org/valueName> "keyword" <https://example.org/articles/beta/>   .
+_:pvscase_query_input <http://schema.org/valueRequired> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <https://example.org/articles/beta/>   .
+_:pvscase_entrypoint <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/EntryPoint> <https://example.org/articles/beta/>   .
+_:pvscase_entrypoint <http://schema.org/urlTemplate> "https://example.org/search?query={keyword}" <https://example.org/articles/beta/>   .

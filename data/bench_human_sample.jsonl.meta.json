@@ -1,0 +1,13 @@
+{
+  "seed": 20261210,
+  "n": 200,
+  "n_written": 200,
+  "per_stratum": {
+    "real": 100,
+    "generated": 100
+  },
+  "pool": "pool_k10.jsonl",
+  "pool_sha256": "b8fabe10cb1dff82fb991033463c6b4428f33b993f33bee93bf2bb073ae17587",
+  "queries": "queries.jsonl",
+  "command": "wsa bench label-sample --pool pool_k10.jsonl --queries queries.jsonl --n 200 --seed 20261210 --out human_sample.jsonl"
+}

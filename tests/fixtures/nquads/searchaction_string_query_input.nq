@@ -1,0 +1,12 @@
+<https://example.org/#website> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/WebSite> <https://example.org/articles/alpha/>   .
+<https://example.org/#website> <http://schema.org/inLanguage> "en-US" <https://example.org/articles/alpha/>   .
+<https://example.org/#website> <http://schema.org/name> "Example Search" <https://example.org/articles/alpha/>   .
+<https://example.org/#website> <http://schema.org/potentialAction> _:stringcase_action <https://example.org/articles/alpha/>   .
+<https://example.org/#website> <http://schema.org/url> <https://example.org/> <https://example.org/articles/alpha/>   .
+<https://example.org/articles/alpha/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/WebPage> <https://example.org/articles/alpha/>   .
+<https://example.org/articles/alpha/> <http://schema.org/name> "Alpha Article" <https://example.org/articles/alpha/>   .
+_:stringcase_action <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/SearchAction> <https://example.org/articles/alpha/>   .
+_:stringcase_action <http://schema.org/query-input> "required name=search_term_string" <https://example.org/articles/alpha/>   .
+_:stringcase_action <http://schema.org/target> _:stringcase_entrypoint <https://example.org/articles/alpha/>   .
+_:stringcase_entrypoint <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/EntryPoint> <https://example.org/articles/alpha/>   .
+_:stringcase_entrypoint <http://schema.org/urlTemplate> "https://example.org/?s={search_term_string}" <https://example.org/articles/alpha/>   .
